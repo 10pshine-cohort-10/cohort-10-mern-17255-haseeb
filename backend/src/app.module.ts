@@ -1,7 +1,7 @@
 import { Module } from '@nestjs/common';
 import { AppController } from './app.controller';
 import { AppService } from './app.service';
-import {TypeOrmModule} from "@nestjs/typeorm";
+import {TypeOrmModule, TypeOrmModuleOptions} from "@nestjs/typeorm";
 import {ConfigModule, ConfigService} from "@nestjs/config";
 
 @Module({
@@ -11,7 +11,7 @@ import {ConfigModule, ConfigService} from "@nestjs/config";
     }),
     TypeOrmModule.forRootAsync({
       inject: [ConfigService],
-      useFactory: (config: ConfigService) => ({
+      useFactory: (config: ConfigService): TypeOrmModuleOptions => ({
         type: 'postgres',
         port: Number(config.get<string>('DB_PORT')),
         host: config.get<string>('DB_HOST'),
